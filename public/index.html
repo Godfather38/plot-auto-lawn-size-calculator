@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plot Auto Lawn Size Calculator</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">Aerial lawn measurement</p><h1>Plot Auto Lawn Size Calculator</h1>
+<p>Estimate visible lawn inside a lot using USDA aerial imagery and the Plot Auto model. Then correct the outline by painting over the image.</p></header>
+<div class="layout">
+<section class="card" aria-labelledby="measure-title">
+<h2 id="measure-title">1. Define the lot</h2>
+<p>Enter decimal-degree bounds, or paste a closed GeoJSON Polygon or MultiPolygon. The crop covers one small lot per request.</p>
+<form id="measure">
+<div class="bounds">
+<label>West longitude<input id="west" type="number" step="any" placeholder="-73.96750"></label>
+<label>East longitude<input id="east" type="number" step="any" placeholder="-73.96612"></label>
+<label>South latitude<input id="south" type="number" step="any" placeholder="40.78137"></label>
+<label>North latitude<input id="north" type="number" step="any" placeholder="40.78243"></label>
+</div>
+<details>
+<summary>Use a GeoJSON lot or building footprints</summary>
+<label>Lot geometry <span>(overrides the bounds)</span><textarea id="parcel" rows="4" placeholder='{"type":"Polygon","coordinates":[...]}'></textarea></label>
+<label>Building footprints <span>(optional JSON array of GeoJSON geometries)</span><textarea id="buildings" rows="3" placeholder='[{"type":"Polygon","coordinates":[...]}]'></textarea></label>
+</details>
+<div class="actions"><button id="submit" type="submit">Measure lawn</button><button id="example" type="button" class="secondary">Load a park example</button></div>
+<p role="status" id="status">Measurements use current imagery available from USDA NAIP. A usable crop needs all four bands.</p>
+</form>
+</section>
+<section class="card result" aria-labelledby="review-title">
+<h2 id="review-title">2. Review the estimate</h2>
+<div class="stats" id="stats" hidden>
+<div><strong id="lawn">0</strong><span>sq ft visible lawn</span></div>
+<div><strong id="tree">0</strong><span>sq ft tree class</span></div>
+<div><strong id="lot">0</strong><span>sq ft selected lot</span></div>
+</div>
+<div id="preview" hidden>
+<canvas id="map" width="512" height="512" aria-label="Aerial image with editable lawn overlay" role="img"></canvas>
+<div class="legend"><span class="green">Visible lawn</span><span class="teal">Tree class, not counted as lawn</span></div>
+<div class="actions edit">
+<button id="add" class="secondary" type="button" aria-pressed="false">Paint lawn</button>
+<button id="erase" class="secondary" type="button" aria-pressed="false">Erase lawn</button>
+<label>Brush <input id="brush" type="range" min="2" max="32" value="8" aria-label="Brush radius"></label>
+<button id="undo" class="secondary" type="button" disabled>Undo</button>
+<button id="save" class="secondary" type="button">Download result</button>
+</div></div>
+<p id="empty">The photo and lawn overlay will appear here after a measurement.</p>
+<p class="fine">This is an imagery-based estimate, not a survey. Shadows, canopy, imagery age, and missing building outlines can change the result. Tree-class pixels are not measured grass.</p>
+</section>
+</div>
+</main>
+</body>
+</html>
