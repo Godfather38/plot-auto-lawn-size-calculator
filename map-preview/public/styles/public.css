@@ -1,0 +1,122 @@
+.public-tools{display:flex;gap:.8rem;align-items:center;font:600 .875rem var(--sans)}
+.public-tools a{color:#ffe467}.public-tools button{min-height:2.4rem;border:1px solid var(--line-bright);background:var(--panel-2);color:var(--ink);border-radius:.45rem;padding:.3rem .65rem;cursor:pointer}
+.requirements,.method-choice{font:normal .875rem/1.45 var(--sans);color:var(--ink-dim)}
+.requirements summary{cursor:pointer;color:var(--ink)}
+.method-choice{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.method-choice select{min-height:2.4rem;background:var(--panel-2);color:var(--ink);font:inherit;border:1px solid var(--line-bright);border-radius:.45rem;padding:.3rem}
+@media(max-width:600px){.panel{top:auto;bottom:12px;left:12px;max-height:48dvh;width:calc(100vw - 24px);max-width:none}.head{padding-block:8px}.body{padding-block:10px}.panel .draw-btn{min-height:2.75rem}}
+.wordmark b{font-family:var(--sans);font-size:1.22rem;letter-spacing:-.03em;line-height:1.05;text-transform:none}
+.wordmark span{letter-spacing:.12em;font-size:.63rem}
+.head .mowmark{width:44px;height:44px;object-fit:contain}
+.parcel-coverage ul{padding-left:1.2rem;margin:.45rem 0;max-height:10rem;overflow:auto}
+.parcel-coverage li{margin-bottom:.35rem}.parcel-coverage a{color:#d9e8ef}
+#parcelStatus{margin:0}
+#parcelStatus:empty{display:none}
+@media(max-width:600px){.head .mowmark{width:36px;height:36px}.wordmark b{font-size:1.12rem}}
+/* Plot Auto: sapphire console. Keep map layers distinguishable: blue lawn,
+   amethyst cutouts, jade canopy, and a pale line/measurement overlay. */
+:root{
+  color-scheme:dark;
+  --panel:#131d33;--panel-2:#1b2944;--line:#2b3a56;--line-bright:#4c6188;
+  --ink:#edf4ff;--ink-dim:#b2c3df;--ink-faint:#8ba2c5;
+  --add:#9ac5ff;--add-deep:#728dff;--sub:#ebaccf;--sub-deep:#c877b3;
+  --crown:#76e0ca;--len:#e8f2ff;--len-deep:#a8c9f4;--parcel:#a0d9ef;
+}
+html,body,#map{background:#0e172b}
+.panel{border-color:#50658d;background:linear-gradient(160deg,rgba(21,33,58,.98),rgba(12,23,43,.97));box-shadow:0 16px 45px #081323aa,inset 0 1px #dbe9ff20;border-radius:18px}
+.head{padding:14px 16px;background:linear-gradient(145deg,#7892ea 0%,#9bb6f3 59%,#79b8d1 100%);border-bottom:1px solid #b0cbff99;box-shadow:inset 0 1px #fff8,0 2px 0 #060d22a8}
+.head .mouse{height:38px;filter:saturate(.65) hue-rotate(172deg);opacity:.93}
+.wordmark b{font:750 1.25rem/1.08 var(--sans);letter-spacing:-.025em;color:#102143}
+.wordmark span{font:650 .72rem/1.5 var(--sans);color:#182e53;letter-spacing:.08em}
+.head .fold{background:#f3f7ff39;border-color:#233e7540;color:#10244b}
+.head .fold:hover{background:#f3f7ff70}
+.readout{background:linear-gradient(145deg,#233556,#17243c);border-color:#4b6492;box-shadow:inset 0 1px #c7dbff18}
+.readout .total{color:#eff6ff}
+.search input,.seg,.draw-btn,.public-tools button,.method-choice select,.map-settings select{border-color:#405578}
+.search input{background:#121e36}
+.draw-btn,.public-tools button,.method-choice select,.map-settings select{background:linear-gradient(180deg,#263b60,#1a2a49);box-shadow:inset 0 1px #f0f7ff1c,0 2px 0 #0a1429; color:var(--ink)}
+.seg button[aria-pressed="true"],.draw-btn.drawing{box-shadow:inset 0 1px #ffffff80,0 2px 0 #090f2366}
+#measureLawn:not(:disabled){background:linear-gradient(125deg,#647fe5,#83b5ed);color:#101d39;border-color:#a1b9f0;font-weight:750}
+#measureLawn:not(:disabled):hover{background:linear-gradient(125deg,#869ef2,#a2cdf9)}
+.public-tools a{color:#a9cdff}
+.shape.picked{background:#263956;box-shadow:inset 0 0 0 1px #9ac5ff}
+.area-label.add{color:#b5d7ff}
+.map-settings{font:normal .875rem/1.4 var(--sans);color:var(--ink-dim)}
+.map-settings summary{cursor:pointer;color:var(--ink);margin-bottom:.35rem}
+.map-settings select{margin-left:.4rem;padding:.3rem;border-radius:.45rem;font:inherit;min-height:2rem}
+.map-settings p{margin:.45rem 0 0}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #b6dbff;outline-offset:2px}
+.leaflet-bar a{background:#172743;color:#dceaff;border-color:#4a6389}
+.leaflet-bar a:hover{background:#29446c;color:#fff}
+.leaflet-container .leaflet-control-attribution{background:#121e36e8;color:#cad9ef}
+.leaflet-control-attribution a{color:#b0d6ff}
+@media(max-width:600px){.head{padding-block:8px}.head .mouse{height:31px}.wordmark b{font-size:1.1rem}.panel{border-radius:15px}}
+
+/* The clip art retains the mower's own materials and colors. */
+.head .mowmark{filter:none;opacity:1;width:51px;height:51px}
+.head .wordmark{gap:3px}
+@media(max-width:600px){.head .mowmark{width:39px;height:39px}}
+
+/* One path from address to a number; tools are grouped by when they're useful. */
+.panel{width:355px}
+.panel .body{gap:12px;padding:16px}
+.quick-flow{display:grid;gap:10px}
+.quick-flow h1{font:660 1.24rem/1.15 var(--sans);letter-spacing:-.023em;margin:0 0 1px}
+.quick-flow input,#go{min-height:44px}
+.quick-flow input{font:normal .96rem var(--sans);letter-spacing:0}
+.location-actions{display:flex;align-items:center;gap:.6rem;color:var(--ink-faint);padding-inline:1px}
+.location-actions button,.utility-links button{background:none;border:0;color:#b7d4ff;padding:.1rem .15rem;min-height:28px;font:600 .87rem var(--sans);cursor:pointer;text-decoration:none}
+.location-actions button:hover,.utility-links button:hover,.utility-links a:hover{text-decoration:underline}
+.location-actions #dropPin{border:0;min-width:0;width:auto;min-height:28px;height:auto;border-radius:5px;line-height:1.35}
+.location-actions #dropPin.active{background:#334d7c;color:#f0f7ff;padding-inline:.4rem}
+#measureLawn.primary-measure{font:730 1.02rem var(--sans);min-height:48px;justify-content:center;gap:.53rem;letter-spacing:0;border-radius:10px}
+.primary-measure svg{width:19px;height:19px}
+.readout{padding:.81rem .9rem;border-radius:12px;position:relative}
+.readout.has-result .total{font-size:clamp(2.2rem,6vw,2.68rem);letter-spacing:-.06em}
+.readout:not(.has-result) .total{font-size:1.43rem;color:#a8beeb;min-height:1.5rem}
+.result-idle{font:normal .84rem/1.4 var(--sans);color:var(--ink-dim)}
+.lawn-status:empty,.readout .alt:empty{display:none}
+.readout p.lawn-status{line-height:1.35;margin:.3rem 0 0}
+.readout .inference-help summary span{display:grid;place-items:center;border:1px solid #506b96;border-radius:50%;width:22px;height:22px;color:#c9dcf8;font:660 .82rem var(--sans)}
+.refine-flow{display:grid;gap:8px}
+.refine-actions,.drawing-menu{display:flex;gap:7px}
+.refine-actions .draw-btn,.drawing-menu .draw-btn{flex:1;min-height:38px;padding:.46rem .5rem;justify-content:center;letter-spacing:0;font:650 .89rem var(--sans);border-radius:8px}
+.refine-actions button[hidden],.edit-action-bar[hidden],.result-idle[hidden]{display:none!important}
+.edit-action-bar{display:flex;align-items:center;gap:.4rem;background:#294367;border:1px solid #57709b;border-radius:8px;padding:.33rem .44rem;color:#e9f3ff;font:600 .79rem var(--sans)}
+.edit-action-bar span{flex:1}
+.edit-action-bar button{border:1px solid #567398;background:#1d3050;color:#edf4ff;padding:.26rem .38rem;min-height:28px;border-radius:5px;cursor:pointer;font:inherit}
+#finishShapeEdit{background:#a3c7ff;color:#14243e;font-weight:760}
+.drawing-tools,.drawer{border-top:1px solid #445a81a0;color:var(--ink-dim);font:normal .89rem/1.4 var(--sans);padding-top:.53rem}
+.drawing-tools summary,.drawer summary{cursor:pointer;color:#c9dcfa;font-weight:660;padding:.13rem 0 .3rem}
+.drawing-tools[open] .drawing-menu{margin-top:.38rem}
+.drawer-body{display:grid;gap:.55rem;padding:.38rem 0 0}
+.utility-links{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #445a8170;padding-top:.2rem}
+.utility-links a{color:#b7d4ff;font:600 .85rem var(--sans);text-decoration:none}
+.utility-links #foxGuideStart{width:auto;min-height:28px;border:0;margin:0;background:none;box-shadow:none;font:600 .85rem var(--sans);padding:0;color:#b7d4ff}
+#foxGuide{border:1px solid #5e81b4;border-radius:10px;background:#243e65;padding:.68rem;box-shadow:inset 0 1px #cce2ff28}
+.guide-heading{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;color:#e0eeff;font:normal .95rem var(--sans)}
+#foxCount{color:#bbd5fa;font-size:.77rem}
+#foxHint{font-size:.89rem;line-height:1.4}
+.shapes-heading{margin-top:.2rem}
+.shapes-heading .row-label{font-size:.72rem}
+.empty{font-size:.8rem}
+@media(max-width:600px){
+  .panel{max-height:58dvh}.panel .body{gap:9px;padding:12px}.quick-flow{gap:6px}
+  .quick-flow h1{font-size:1.1rem}.quick-flow input,#go{min-height:42px}
+  #measureLawn.primary-measure{min-height:43px}.readout{padding:.57rem .7rem}
+  .refine-actions .draw-btn,.drawing-menu .draw-btn{min-height:38px}
+}
+#map.quiet-auto-labels .auto-piece-label:not(.selected-piece-label){display:none}
+.refine-flow .drawing-tools .row-label{margin-top:.45rem}
+.readout .alt#alt,.readout #areaSource{display:none}
+.crown-breakdown{margin:.54rem 0 .18rem;display:grid;gap:.24rem;font:normal .86rem var(--sans)}
+.crown-breakdown[hidden]{display:none}
+.crown-breakdown>div{display:flex;justify-content:space-between;gap:.65rem}
+.crown-breakdown dt{color:#bfd2ee}
+.crown-breakdown dd{margin:0;font-variant-numeric:tabular-nums;font-weight:670}
+
+.address-help{margin:0;line-height:1.3;color:var(--ink-dim);font:.8rem/1.35 var(--sans)}
+.address-help:empty{display:none}
+.search .suggest{max-height:14rem;overflow:auto;background:#192b4b;border-color:#526e99;box-shadow:0 10px 24px #050e24a0;border-radius:10px}
+.search .sug-item{white-space:normal;cursor:pointer;min-height:42px;padding:.48rem .55rem;font:600 .875rem/1.25 var(--sans)}
+.search .sug-item[aria-selected="true"]{background:#3b578a;color:#fff}

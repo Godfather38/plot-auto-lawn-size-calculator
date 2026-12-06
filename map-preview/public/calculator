@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Measure your lawn from USDA aerial imagery. Get an editable lawn outline or draw your own right on the map. Free, no account.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mowprint | Free Lawn Size Calculator</title>
+
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+
+
+<link rel="stylesheet" href="styles/plot.css">
+<link rel="stylesheet" href="styles/public.css">
+<meta name="theme-color" content="#121d33">
+<link rel="icon" type="image/png" href="assets/red-mower.png">
+
+
+
+<link rel="canonical" href="https://mowprint.pages.dev/calculator">
+<meta property="og:url" content="https://mowprint.pages.dev/calculator">
+<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="map-preview.css"></head>
+<body>
+
+<div id="map" class="quiet-auto-labels"></div>
+
+<div class="panel">
+  <div class="head">
+    <img class="mouse mowmark" width="44" height="44" alt="" src="assets/red-mower.png">
+    <div class="wordmark"><b>Mowprint</b><span>Free Lawn Size Calculator</span></div>
+    <div class="panel-actions">
+      <button id="fold" class="fold" type="button" title="Collapse panel" aria-label="Collapse panel">−</button>
+    </div>
+  </div>
+  <div class="body">
+    <section class="quick-flow" aria-labelledby="startLawn">
+      <h1 id="startLawn">Find your lawn</h1>
+    <div class="search">
+      <input id="addr" type="text" placeholder="Street address, city, state" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" aria-label="Search an address">
+      <button id="go" type="button" aria-label="Find address">Find</button>
+      <ul id="suggest" class="suggest" role="listbox" aria-label="Address suggestions"></ul>
+    </div>
+
+      <p id="addressHelp" class="address-help" role="status"></p>
+      <div class="location-actions"><button id="dropPin" class="drop-btn" type="button" title="Click map to place pin" aria-label="Drop pin by clicking map">Drop a pin</button><span aria-hidden="true">·</span><button type="button" id="sample">Try an example</button></div>
+      <button id="measureLawn" class="draw-btn primary-measure" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="5"/></svg>Measure lawn</button>
+    </section>
+
+    <div class="readout">
+      <div class="cap">Total lawn area</div>
+      <div class="total" aria-live="polite"><span id="totalNum">—</span><span class="u" id="totalUnit">ft&sup2;</span></div>
+      <dl class="crown-breakdown" id="crownReadout" hidden>
+        <div><dt>Visible lawn</dt><dd id="visibleAreaValue"></dd></div>
+        <div><dt>Tree crowns</dt><dd id="crownAreaValue"></dd></div>
+      </dl>
+      <div class="alt" id="alt"></div>
+      <label id="inferredControl" hidden><input type="checkbox" id="showInferred"> <span id="inferredCaption"></span></label>
+      <details class="inference-help"><summary aria-label="Explain inferred grass"><span aria-hidden="true">?</span></summary>White patches are estimated from weak infrared readings and other capture dates. They are included in the total. Review shaded or changed areas.</details>
+      <span class="result-idle" id="resultIdle">Your area appears here.</span>
+      <p class="lawn-status" id="areaSource"></p>
+      <p class="lawn-status" id="lawnMethod" aria-live="polite"></p>
+      <p class="lawn-status" id="lawnStatus" role="status"></p>
+    </div>
+
+
+    <section class="refine-flow" aria-label="Refine the outline">
+      <div class="refine-actions">
+    <button id="draw" class="draw-btn" type="button" title="Shortcut: A (lawn) / S (subtract)">
+      <svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+      <span id="drawTxt">Draw lawn</span>
+    </button>
+
+        <button id="editPrimary" class="draw-btn" type="button" hidden>Edit outline</button>
+      </div>
+      <div class="edit-action-bar" id="editActionBar" hidden><span>Drag the map handles</span><button type="button" id="cancelShapeEdit">Cancel</button><button type="button" id="finishShapeEdit">Done</button></div>
+      <details class="drawing-tools" id="drawingTools">
+        <summary>Drawing tools</summary>
+        <div class="drawing-menu">
+          <button type="button" class="draw-btn" id="cutLawn">Cut out an area</button>
+    <button id="drawLine" class="draw-btn" type="button" title="Shortcut: L">
+      <svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="2.2"/><circle cx="20" cy="4" r="2.2"/></svg>
+      <span id="drawLineTxt">Measure line</span>
+    </button>
+
+        </div>
+    <div class="row-label">Area mode</div>
+    <div class="seg mode" role="group" aria-label="Area mode">
+      <button type="button" data-mode="add" aria-pressed="true"><span class="dot"></span>Add area</button>
+      <button type="button" data-mode="sub" aria-pressed="false"><span class="dot"></span>Subtract</button>
+    </div>
+
+      </details>
+    </section>
+
+    <div class="lineread" id="lineread">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="2.2"/><circle cx="20" cy="4" r="2.2"/></svg>
+      <span id="lineTotal"></span>
+    </div>
+
+    <div class="shapes-heading">
+      <div class="row-label">Shapes</div>
+      <label class="selected-color" id="selectedColorWrap" hidden>Selected color
+        <input type="color" id="selectedShapeColor" aria-label="Selected shape color">
+      </label>
+      <button class="clear" id="clear" type="button" hidden>Clear everything</button>
+    </div>
+    <div id="plotEditControls" class="plot-edit-controls" hidden>
+      <button id="plotEditToggle" type="button">Show all points</button>
+      <span id="plotEditHint"></span>
+    </div>
+    <div class="shapes" id="shapes"></div>
+    <div class="empty" id="emptyNote">Draw an area or measure automatically to add a shape.</div>
+
+
+    <details class="drawer" id="utilitySettings">
+      <summary>Map &amp; measurement settings</summary>
+      <div class="drawer-body">
+        <label class="method-choice">Show automatic shape labels <input type="checkbox" id="autoLabels"></label>
+    <label class="method-choice">Measurement method
+      <select id="strategy"><option value="auto">PlotAuto (AI)</option><option value="classic">Classic (infrared)</option></select>
+    </label>
+    <div class="row-label">Units</div>
+    <div class="seg units" role="group" aria-label="Units">
+      <button type="button" data-unit="ft2" aria-pressed="true">ft²</button>
+      <button type="button" data-unit="m2" aria-pressed="false">m²</button>
+      <button type="button" data-unit="ac" aria-pressed="false">acres</button>
+    </div>
+
+    <div class="pinrow">
+      <span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Address pin</span>
+      <div class="right">
+
+        <button id="pinToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="Show address pin"><span class="knob"></span></button>
+      </div>
+    </div>
+
+    <div class="pinrow parcel-row">
+      <span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Parcel lines</span>
+      <button id="parcelToggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Show parcel lines"><span class="knob"></span></button>
+    </div>
+
+    <div class="pinrow">
+      <span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/></svg>Plain outlines</span>
+      <button id="plainToggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Draw areas as plain dotted outlines, with no fill and no auto-closing line"><span class="knob"></span></button>
+    </div>
+
+
+    <p id="parcelStatus" class="lawn-status" role="status"></p>
+    <details class="requirements parcel-coverage"><summary>Parcel coverage</summary><p>Lines come from these public sources. County coverage varies, and lines are not a survey. If there is no usable lot boundary at your pin, the auto measurement shows its marked estimate window instead.</p><ul id="parcelSources"></ul></details>
+<details class="requirements"><summary>Browser requirements and privacy</summary><p>PlotAuto needs a current Chrome, Edge, Firefox or Safari with JavaScript, WebAssembly and a worker canvas. It loads about 26 MB on the first automatic measurement. No GPU or account required. If the model cannot run, Plot uses Classic infrared. Classic and manual drawing don’t need the model. All modes need a connection for maps.</p><p>Address suggestions and search use the ArcGIS World Geocoder, with a U.S. Census fallback. Neither provides the aerial imagery. Parcel requests use public data services. The app does not save addresses or drawings. Check the pin and outline before using an estimate.</p></details>
+      </div>
+    </details>
+    <footer class="utility-links">
+      <button type="button" id="foxGuideStart" aria-expanded="false" aria-controls="foxGuide">How to use this</button>
+      <a href="https://github.com/Godfather38/mowprint" target="_blank" rel="noopener">Open source</a>
+    </footer>
+    <section id="foxGuide" aria-label="Mowprint guide" hidden>
+      <div class="guide-heading"><strong id="foxTitle"></strong><span id="foxCount"></span></div>
+      <p id="foxHint" tabindex="-1"></p>
+      <div class="fox-actions"><button type="button" id="foxBack">Back</button><button type="button" id="foxNext">Next</button><button type="button" id="foxClose">Close guide</button></div>
+    </section>
+
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="fatal" id="fatal"></div>
+
+
+
+
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/turf/turf.min.js"></script>
+<script src="plot-edit-handles.js"></script>
+<script src="parcel-feeds.js"></script>
+<script src="plot.js"></script>
+<script src="plot-guide.js"></script>
+</body>
+</html>

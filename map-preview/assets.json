@@ -1,0 +1,10 @@
+[
+  {
+    "path": "astra/n5/runtime/model.onnx",
+    "sha256": "dfbcfbc21649711affc7f6656bb6c305c17813621b9c70c585b12050bc799dd7"
+  },
+  {
+    "path": "astra/n5/runtime/ort/ort-wasm-simd-threaded.wasm",
+    "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  }
+]

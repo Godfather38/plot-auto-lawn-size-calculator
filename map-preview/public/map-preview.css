@@ -1,0 +1,27 @@
+
+/* The map view is optional context; the existing calculator still owns all measurements. */
+#map[data-reference-map="streets"]{background:#efe8d8}
+.reference-card{box-sizing:border-box;width:224px;margin-top:14px!important;margin-right:14px!important;padding:10px;background:#101d32ee;color:#eef7ff;border:1px solid #6f8bab;border-radius:13px;box-shadow:0 4px 18px #061223a8;font:500 13px/1.4 system-ui,sans-serif}
+.reference-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 7px;font-size:10px;font-weight:750;letter-spacing:.15em;color:#b5d4ed}
+.reference-title span{font-size:12px;letter-spacing:0;color:#e0eeff}
+.reference-modes{display:flex;gap:3px;padding:3px;background:#071327;border:1px solid #375372;border-radius:8px}
+.reference-modes button{flex:1;min-height:33px;padding:3px 6px;border:1px solid transparent;border-radius:5px;background:transparent;color:#d2e7f7;font:650 12px system-ui;cursor:pointer}
+.reference-modes button[aria-pressed="true"]{background:#c8e7ff;color:#102842;border-color:#e1f2ff}
+.reference-modes button:focus-visible{outline:2px solid #d7efff;outline-offset:1px}
+.reference-hint{margin:7px 2px 0;min-height:2.8em;color:#b8cde2;font-size:11px}
+#map .leaflet-top.leaflet-right .leaflet-control-zoom{margin-right:14px;border:1px solid #6f8bab;border-radius:8px;box-shadow:0 2px 9px #061223aa;overflow:hidden}
+#map .leaflet-top.leaflet-right .leaflet-control-zoom a{color:#f0f7ff;background:#101d32ee;border-color:#405771}
+#map .leaflet-top.leaflet-right .leaflet-control-zoom a.leaflet-disabled{color:#8d9fb3}
+.map-labels,.street-hybrid{pointer-events:none}
+.map-label{position:absolute;white-space:nowrap;color:#fff;font:700 11px/1 system-ui,sans-serif;text-shadow:-1px -1px 2px #14232f,1px 1px 2px #14232f,0 0 5px #101c28;letter-spacing:.02em}
+.map-label.place{font-size:13px}
+.map-label.wash{font-style:italic;color:#d6efff}
+#map[data-reference-map="streets"] .map-label{color:#304457;text-shadow:-1px -1px 1px #fff,1px 1px 1px #fff,0 0 4px #fff}
+#map[data-reference-map="streets"] .map-label.wash{color:#395e70}
+#map .leaflet-control-scale-line{background:#10213ae6;color:#e7f1fb;border-color:#dbeeff;text-shadow:none}
+@media(max-width:600px){
+  .reference-card{width:200px;margin-top:8px!important;margin-right:8px!important}
+  .reference-hint{min-height:0}
+  #map .leaflet-top.leaflet-right .leaflet-control-zoom{margin-right:8px}
+  #map .leaflet-bottom{bottom:51dvh}
+}
